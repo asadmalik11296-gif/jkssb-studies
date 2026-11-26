@@ -359,9 +359,10 @@
       return;
     }
     let upiUrl = 'upi://pay?pa=' + MY_UPI_ID + '&pn=Mohd%20Asad%20Malik&am=' + amount + '&cu=INR&tn=JKSSB%20Studies%20' + plan.toUpperCase();
+    const qrHost = "api" + ".qrserver.com";
     document.getElementById('modalTitle').innerText = 'Unlock ' + plan.toUpperCase() + ' Plan (₹' + amount + ')';
     document.getElementById('modalSub').innerText = 'Set up to ' + limit + ' questions per paper. Scan QR or pay ₹' + amount + ' via UPI & get your Access Code on WhatsApp.';
-    document.getElementById('upiQrImg').src = 'https://qrserver.com' + encodeURIComponent(upiUrl);
+    document.getElementById('upiQrImg').src = 'https://' + qrHost + '/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(upiUrl);
     document.getElementById('upiPayBtn').href = upiUrl;
     document.getElementById('waBtn').href = 'https://wa.me' + WHATSAPP_NUM + '?text=' + encodeURIComponent('Hello Asad Sir, I have paid ₹' + amount + ' to ' + MY_UPI_ID + ' for JKSSB Studies ' + plan.toUpperCase() + ' Plan (' + limit + ' Qs). Please share my Access Code.');
     document.getElementById('accessCodeInput').value = '';
