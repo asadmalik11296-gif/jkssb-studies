@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MCQ Question Paper Builder - JKSSB Studies.in</title>
-<meta name="description" content="Create official JKSSB, JKPSC, and school MCQ question papers online. Type or copy-paste questions, format Bold/Italic, add images, set 20, 50, or up to 400 MCQs with PDF export on JKSSB Studies.in.">
+<meta name="description" content="Create official JKSSB, JKPSC, and school MCQ question papers online. Type or copy-paste questions, format Bold/Italic, add images in questions & options, set 20, 50, or up to 400 MCQs with PDF export on JKSSB Studies.in.">
 <meta name="keywords" content="JKSSB Studies, MCQ Question Paper Builder, JKSSB Mock Test Generator, Online Exam Paper Maker PDF">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://jkssbstudies.in">
@@ -46,7 +46,7 @@
   label { font-size: 12px; font-weight: bold; color: #475569; display: block; margin-bottom: 4px; }
   input[type="text"], input[type="date"], select {
     width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1;
-    border-radius: 6px; font-size: 13.5px; margin-bottom: 10px;
+    border-radius: 6px; font-size: 13.5px; margin-bottom: 8px;
   }
 
   .editor-toolbar {
@@ -70,7 +70,14 @@
     display: flex; align-items: center; gap: 12px; background: #f8fafc;
     border: 1px dashed #94a3b8; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px;
   }
-  .img-preview-thumb { max-height: 60px; border-radius: 4px; border: 1px solid #cbd5e1; display: none; }
+  .img-preview-thumb { max-height: 55px; border-radius: 4px; border: 1px solid #cbd5e1; display: none; }
+
+  /* Option Box with Image Upload */
+  .opt-input-group {
+    background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 10px; border-radius: 8px;
+  }
+  .opt-img-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
+  .opt-thumb { max-height: 40px; border: 1px solid #cbd5e1; border-radius: 4px; display: none; }
 
   .btn { padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-block; text-align: center; }
   .btn-blue { background: #2563eb; color: #fff; }
@@ -107,8 +114,9 @@
   .q-item { padding: 12px 0; border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; }
   .q-title { font-size: 14.5px; margin-bottom: 8px; line-height: 1.5; }
   .q-img { max-width: 280px; max-height: 180px; display: block; margin: 8px 0 8px 16px; border: 1px solid #cbd5e1; border-radius: 4px; }
-  .opt-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13.5px; padding-left: 16px; }
-  .ans-key { color: #16a34a; font-size: 12px; font-weight: bold; margin-top: 5px; padding-left: 16px; }
+  .opt-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13.5px; padding-left: 16px; }
+  .opt-sheet-img { max-width: 150px; max-height: 90px; display: block; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 4px; }
+  .ans-key { color: #16a34a; font-size: 12px; font-weight: bold; margin-top: 6px; padding-left: 16px; }
 
   @media print {
     .no-print { display: none !important; }
@@ -184,7 +192,7 @@
   </div>
 
   <div class="card no-print">
-    <h3 style="margin-top:0;">2. Add Question (Type, Copy-Paste, Format & Image)</h3>
+    <h3 style="margin-top:0;">2. Add Question & Options (Text + Images)</h3>
     <label>Question Text (Select text & click B / I / U to format)</label>
     <div class="editor-toolbar">
       <button type="button" class="t-btn" onclick="fmt('bold')" title="Bold"><b>B</b></button>
@@ -198,19 +206,55 @@
 
     <div class="img-upload-box">
       <div style="flex:1;">
-        <label style="margin:0 0 4px;">🖼️ Add Diagram / Image in Question (Optional)</label>
-        <input type="file" id="qImgInput" accept="image/*" onchange="handleImageUpload(event)" style="font-size:12px;">
+        <label style="margin:0 0 4px;">🖼️ Question Diagram / Image (Optional)</label>
+        <input type="file" id="qImgInput" accept="image/*" onchange="uploadImg(event, 'Q')" style="font-size:12px;">
       </div>
-      <img id="imgPreview" class="img-preview-thumb" alt="Preview">
-      <button type="button" id="removeImgBtn" class="btn btn-red" style="display:none; padding:5px 10px; font-size:11px;" onclick="clearImage()">Remove</button>
+      <img id="prevQ" class="img-preview-thumb" alt="Preview">
+      <button type="button" id="remQ" class="btn btn-red" style="display:none; padding:4px 8px; font-size:11px;" onclick="clearImg('Q')">✖</button>
     </div>
 
-    <div class="grid-2">
-      <div><label>Option (A)</label><input type="text" id="optA" placeholder="Option A (Type or Paste)"></div>
-      <div><label>Option (B)</label><input type="text" id="optB" placeholder="Option B (Type or Paste)"></div>
-      <div><label>Option (C)</label><input type="text" id="optC" placeholder="Option C (Type or Paste)"></div>
-      <div><label>Option (D)</label><input type="text" id="optD" placeholder="Option D (Type or Paste)"></div>
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div class="opt-input-group">
+        <label>Option (A)</label>
+        <input type="text" id="optA" placeholder="Text for Option A (Optional if image)">
+        <div class="opt-img-row">
+          <input type="file" id="imgInA" accept="image/*" onchange="uploadImg(event, 'A')" style="font-size:11px; width:175px;">
+          <img id="prevA" class="opt-thumb" alt="A">
+          <button type="button" id="remA" style="display:none; color:#dc2626; border:none; background:none; font-weight:bold; cursor:pointer;" onclick="clearImg('A')">✖</button>
+        </div>
+      </div>
+
+      <div class="opt-input-group">
+        <label>Option (B)</label>
+        <input type="text" id="optB" placeholder="Text for Option B (Optional if image)">
+        <div class="opt-img-row">
+          <input type="file" id="imgInB" accept="image/*" onchange="uploadImg(event, 'B')" style="font-size:11px; width:175px;">
+          <img id="prevB" class="opt-thumb" alt="B">
+          <button type="button" id="remB" style="display:none; color:#dc2626; border:none; background:none; font-weight:bold; cursor:pointer;" onclick="clearImg('B')">✖</button>
+        </div>
+      </div>
+
+      <div class="opt-input-group">
+        <label>Option (C)</label>
+        <input type="text" id="optC" placeholder="Text for Option C (Optional if image)">
+        <div class="opt-img-row">
+          <input type="file" id="imgInC" accept="image/*" onchange="uploadImg(event, 'C')" style="font-size:11px; width:175px;">
+          <img id="prevC" class="opt-thumb" alt="C">
+          <button type="button" id="remC" style="display:none; color:#dc2626; border:none; background:none; font-weight:bold; cursor:pointer;" onclick="clearImg('C')">✖</button>
+        </div>
+      </div>
+
+      <div class="opt-input-group">
+        <label>Option (D)</label>
+        <input type="text" id="optD" placeholder="Text for Option D (Optional if image)">
+        <div class="opt-img-row">
+          <input type="file" id="imgInD" accept="image/*" onchange="uploadImg(event, 'D')" style="font-size:11px; width:175px;">
+          <img id="prevD" class="opt-thumb" alt="D">
+          <button type="button" id="remD" style="display:none; color:#dc2626; border:none; background:none; font-weight:bold; cursor:pointer;" onclick="clearImg('D')">✖</button>
+        </div>
+      </div>
     </div>
+
     <div class="grid-2" style="align-items:end;">
       <div>
         <label>Correct Answer</label>
@@ -221,7 +265,7 @@
           <option value="D">Option (D)</option>
         </select>
       </div>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
         <button class="btn btn-blue" style="flex:1;" onclick="addQ()">➕ Add to Paper</button>
         <button class="btn btn-red" onclick="clearPaper()">Reset All</button>
       </div>
@@ -251,7 +295,7 @@
       <h3 style="margin:0; color:#0f172a;" id="modalTitle">Unlock Plan</h3>
       <button onclick="closePayModal()" style="background:none;border:none;font-size:18px;cursor:pointer;font-weight:bold;">✖</button>
     </div>
-    <p style="font-size:12.5px; color:#475569; margin:6px 0;" id="modalSub">Scan QR Code or click Pay Now via any UPI App and enter your Access Code below.</p>
+    <p style="font-size:12.5px; color:#475569; margin:6px 0;" id="modalSub">Scan QR Code or pay via any UPI App and enter your secret code below.</p>
 
     <div class="upi-box">
       <div style="font-size:11px; color:#475569; font-weight:bold;">SCAN QR OR PAY DIRECTLY TO UPI</div>
@@ -259,17 +303,16 @@
       <div style="font-size:16px; font-weight:900; color:#2563eb; margin:4px 0;" id="upiIdText">9906213352@pthdfc</div>
       <div style="font-size:12px; color:#1e293b; margin-bottom:10px;">Name: <b>Mohd Asad Malik</b></div>
       <a id="upiPayBtn" href="#" class="btn btn-blue" style="width:100%; margin-bottom:8px;">📲 Pay Now via UPI App</a>
-      <a id="waBtn" href="#" target="_blank" class="btn btn-green" style="width:100%;">💬 Send Screenshot on WhatsApp</a>
+      <a id="waBtn" href="#" target="_blank" rel="noopener" class="btn btn-green" style="width:100%;">💬 Send Screenshot on WhatsApp</a>
     </div>
 
-    <label>Already Paid? Enter Access Code:</label>
+    <label>Already Paid? Enter Secret Code:</label>
     <div style="display:flex; gap:8px;">
       <input type="text" id="accessCodeInput" placeholder="Enter your secret code" style="margin-bottom:0; text-transform:uppercase;">
       <button class="btn btn-dark" onclick="verifyAccessCode()">Unlock</button>
     </div>
   </div>
 </div>
-
 <script>
   const MY_UPI_ID = "9906213352@pthdfc";
   const WHATSAPP_NUM = "919906213352";
@@ -285,11 +328,12 @@
 
   let currentPlan = localStorage.getItem('jkssb_active_plan') || 'free';
   let maxLimit = currentPlan === 'premium' ? 400 : (currentPlan === 'basic' ? 50 : 20);
-  let questions = JSON.parse(localStorage.getItem('jkssb_paper_v2') || '[]');
-  let currentImageBase64 = "";
+  let questions = JSON.parse(localStorage.getItem('jkssb_paper_v3') || '[]');
+  let imgs = { Q: "", A: "", B: "", C: "", D: "" };
 
   document.getElementById('upiIdText').innerText = MY_UPI_ID;
 
+  // 5-Click Secret Admin Check
   let logoClicks = 0;
   let clickTimer = null;
   document.getElementById('adminLogo').addEventListener('click', function() {
@@ -317,7 +361,8 @@
     document.execCommand('foreColor', false, hex);
   }
 
-  function handleImageUpload(event) {
+  // Unified Image Compressor for Question & Options (A, B, C, D)
+  function uploadImg(event, key) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -325,27 +370,28 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
-        const maxW = 450;
+        const maxW = key === 'Q' ? 420 : 220;
         const scale = img.width > maxW ? maxW / img.width : 1;
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        currentImageBase64 = canvas.toDataURL('image/jpeg', 0.75);
-        document.getElementById('imgPreview').src = currentImageBase64;
-        document.getElementById('imgPreview').style.display = 'block';
-        document.getElementById('removeImgBtn').style.display = 'inline-block';
+        imgs[key] = canvas.toDataURL('image/jpeg', 0.72);
+        document.getElementById('prev' + key).src = imgs[key];
+        document.getElementById('prev' + key).style.display = 'inline-block';
+        document.getElementById('rem' + key).style.display = 'inline-block';
       };
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
 
-  function clearImage() {
-    currentImageBase64 = "";
-    document.getElementById('qImgInput').value = "";
-    document.getElementById('imgPreview').style.display = 'none';
-    document.getElementById('removeImgBtn').style.display = 'none';
+  function clearImg(key) {
+    imgs[key] = "";
+    let inputEl = document.getElementById(key === 'Q' ? 'qImgInput' : 'imgIn' + key);
+    if (inputEl) inputEl.value = "";
+    document.getElementById('prev' + key).style.display = 'none';
+    document.getElementById('rem' + key).style.display = 'none';
   }
 
   function applyPlanUI() {
@@ -370,11 +416,14 @@
     }
     let upiUrl = 'upi://pay?pa=' + MY_UPI_ID + '&pn=Mohd%20Asad%20Malik&am=' + amount + '&cu=INR&tn=JKSSB%20Studies%20' + plan.toUpperCase();
     const qrHost = "api" + ".qrserver.com";
+    const waHost = "api" + ".whatsapp.com";
+    let msg = 'Hello Asad Sir, I have paid Rs.' + amount + ' to ' + MY_UPI_ID + ' for JKSSB Studies ' + plan.toUpperCase() + ' Plan (' + limit + ' Qs). Please share my secret code.';
+
     document.getElementById('modalTitle').innerText = 'Unlock ' + plan.toUpperCase() + ' Plan (₹' + amount + ')';
-    document.getElementById('modalSub').innerText = 'Set up to ' + limit + ' questions per paper. Scan QR or pay ₹' + amount + ' via UPI & get your Access Code on WhatsApp.';
+    document.getElementById('modalSub').innerText = 'Set up to ' + limit + ' questions per paper. Scan QR or pay ₹' + amount + ' via UPI & send screenshot on WhatsApp.';
     document.getElementById('upiQrImg').src = 'https://' + qrHost + '/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(upiUrl);
     document.getElementById('upiPayBtn').href = upiUrl;
-    document.getElementById('waBtn').href = 'https://wa.me' + WHATSAPP_NUM + '?text=' + encodeURIComponent('Hello Asad Sir, I have paid ₹' + amount + ' to ' + MY_UPI_ID + ' for JKSSB Studies ' + plan.toUpperCase() + ' Plan (' + limit + ' Qs). Please share my Access Code.');
+    document.getElementById('waBtn').href = 'https://' + waHost + '/send?phone=' + WHATSAPP_NUM + '&text=' + encodeURIComponent(msg);
     document.getElementById('accessCodeInput').value = '';
     document.getElementById('payModal').style.display = 'flex';
   }
@@ -400,7 +449,7 @@
       applyPlanUI();
       alert('👑 Premium Plan Unlocked! Ab aap 200 se 400 Questions tak set kar sakte hain.');
     } else {
-      alert('❌ Invalid Access Code! Kripya payment karke WhatsApp par sahi code prapt karein.');
+      alert('❌ Invalid Secret Code! Kripya payment karke WhatsApp par sahi code prapt karein.');
     }
   }
 
@@ -427,12 +476,12 @@
           <div class="q-title"><b>Q${i + 1}.</b> ${q.html}</div>
           <button class="no-print" style="background:none;border:none;color:#dc2626;cursor:pointer;font-weight:bold;" onclick="delQ(${i})">✖</button>
         </div>
-        ${q.img ? `<img src="${q.img}" class="q-img" alt="Question Figure">` : ''}
+        ${q.imgQ ? `<img src="${q.imgQ}" class="q-img" alt="Question Figure">` : ''}
         <div class="opt-list">
-          <div>(A) ${q.A}</div>
-          <div>(B) ${q.B}</div>
-          <div>(C) ${q.C}</div>
-          <div>(D) ${q.D}</div>
+          <div>(A) ${q.A} ${q.imgA ? `<img src="${q.imgA}" class="opt-sheet-img">` : ''}</div>
+          <div>(B) ${q.B} ${q.imgB ? `<img src="${q.imgB}" class="opt-sheet-img">` : ''}</div>
+          <div>(C) ${q.C} ${q.imgC ? `<img src="${q.imgC}" class="opt-sheet-img">` : ''}</div>
+          <div>(D) ${q.D} ${q.imgD ? `<img src="${q.imgD}" class="opt-sheet-img">` : ''}</div>
         </div>
         <div class="ans-key">✔ Answer: (${q.ans})</div>
       </div>
@@ -454,19 +503,30 @@
     let D = document.getElementById('optD').value.trim();
     let ans = document.getElementById('correctOpt').value;
 
-    if ((!plainText && !currentImageBase64) || !A || !B || !C || !D) {
-      return alert('Kripya question text (ya image) aur chaaron options (A, B, C, D) bharein!');
+    let hasQ = plainText || imgs.Q;
+    let hasAllOpts = (A || imgs.A) && (B || imgs.B) && (C || imgs.C) && (D || imgs.D);
+
+    if (!hasQ || !hasAllOpts) {
+      return alert('Kripya question aur chaaron options (text ya image) bharein!');
     }
 
-    questions.push({ html, img: currentImageBase64, A, B, C, D, ans });
+    questions.push({
+      html, imgQ: imgs.Q,
+      A, imgA: imgs.A,
+      B, imgB: imgs.B,
+      C, imgC: imgs.C,
+      D, imgD: imgs.D,
+      ans
+    });
+
     try {
-      localStorage.setItem('jkssb_paper_v2', JSON.stringify(questions));
+      localStorage.setItem('jkssb_paper_v3', JSON.stringify(questions));
     } catch (e) {
       alert('Browser storage full ho gayi hai! Kripya kam size ki images use karein.');
     }
 
     editor.innerHTML = '';
-    clearImage();
+    ['Q', 'A', 'B', 'C', 'D'].forEach(k => clearImg(k));
     document.getElementById('optA').value = '';
     document.getElementById('optB').value = '';
     document.getElementById('optC').value = '';
@@ -476,14 +536,14 @@
 
   function delQ(i) {
     questions.splice(i, 1);
-    localStorage.setItem('jkssb_paper_v2', JSON.stringify(questions));
+    localStorage.setItem('jkssb_paper_v3', JSON.stringify(questions));
     renderPaper();
   }
 
   function clearPaper() {
     if (confirm('Saare questions clear karein?')) {
       questions = [];
-      localStorage.setItem('jkssb_paper_v2', JSON.stringify(questions));
+      localStorage.setItem('jkssb_paper_v3', JSON.stringify(questions));
       renderPaper();
     }
   }
