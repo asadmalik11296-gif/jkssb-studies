@@ -1,38 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://sitemaps.org">
 
   <!-- Homepage -->
   <url>
-    <loc>https://jkssbstudies.in/</loc>
-    <lastmod>2026-07-18T16:00:00+00:00</lastmod>
+    <loc>https://jkssbstudies.in</loc>
+    <lastmod>2026-11-26T15:42:00+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
+  <!-- MCQ QUESTION PAPER BUILDER -->
+  <url>
+    <loc>https://jkssbstudies.inbuilder.html</loc>
+    <lastmod>2026-11-26T15:42:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- FREE RESOURCES -->
   <url>
-    <loc>https://jkssbstudies.in/free-resources.html</loc>
+    <loc>https://jkssbstudies.infree-resources.html</loc>
     <lastmod>2026-07-18T16:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/reasoning-tricks.html</loc>
+    <loc>https://jkssbstudies.inreasoning-tricks.html</loc>
     <lastmod>2026-07-18T16:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/mathematics-shortcuts.html</loc>
+    <loc>https://jkssbstudies.inmathematics-shortcuts.html</loc>
     <lastmod>2026-07-18T16:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/general-knowledge.html</loc>
+    <loc>https://jkssbstudies.ingeneral-knowledge.html</loc>
     <lastmod>2026-07-18T16:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -40,35 +48,28 @@
 
   <!-- MAIN PAGES -->
   <url>
-    <loc>https://jkssbstudies.in/schedule.html</loc>
+    <loc>https://jkssbstudies.inschedule.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in</loc>
-    <lastmod>2026-10-22T12:53:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <url>
-    <loc>https://jkssbstudies.in/notes.html</loc>
+    <loc>https://jkssbstudies.innotes.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/jobs.html</loc>
+    <loc>https://jkssbstudies.injobs.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/answerkey.html</loc>
+    <loc>https://jkssbstudies.inanswerkey.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -76,49 +77,50 @@
 
   <!-- MOCK TEST -->
   <url>
-    <loc>https://jkssbstudies.in/mock-test.html</loc>
+    <loc>https://jkssbstudies.inmock-test.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/jkssb-full-mock-test.html</loc>
+    <loc>https://jkssbstudies.injkssb-full-mock-test.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/jkssb-junior-assistant-typing-test.html</loc>
+    <loc>https://jkssbstudies.injkssb-junior-assistant-typing-test.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
-    <!-- FOOTER PAGES -->
+
+  <!-- FOOTER PAGES -->
   <url>
-    <loc>https://jkssbstudies.in/privacy.html</loc>
+    <loc>https://jkssbstudies.inprivacy.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/disclaimer.html</loc>
+    <loc>https://jkssbstudies.indisclaimer.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/aboutus.html</loc>
+    <loc>https://jkssbstudies.inaboutus.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/contactus.html</loc>
+    <loc>https://jkssbstudies.incontactus.html</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -126,14 +128,14 @@
 
   <!-- PDF RESOURCES -->
   <url>
-    <loc>https://jkssbstudies.in/pdf/number-system-basics.pdf</loc>
+    <loc>https://jkssbstudies.inpdf/number-system-basics.pdf</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://jkssbstudies.in/pdf/coding-decoding-practice.pdf</loc>
+    <loc>https://jkssbstudies.inpdf/coding-decoding-practice.pdf</loc>
     <lastmod>2026-07-10T05:20:53+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
