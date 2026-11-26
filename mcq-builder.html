@@ -120,13 +120,10 @@
   .opt-sheet-img { max-width: 150px; max-height: 90px; display: block; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 4px; }
 
   @media print {
-    body * { visibility: hidden; }
-    .exam-sheet, .exam-sheet * { visibility: visible; }
-    .exam-sheet {
-      position: absolute; left: 0; top: 0; width: 100%;
-      border: 2px solid #000; margin: 0; padding: 15px;
-    }
     .no-print { display: none !important; }
+    body { background: #fff !important; margin: 0; padding: 0; }
+    .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    .exam-sheet { border: 2px solid #000 !important; box-shadow: none !important; }
   }
 </style>
 </head>
@@ -189,7 +186,6 @@
         <label>Exam Time</label>
         <input type="text" id="inTime" value="2 Hours" oninput="updateSheet()">
       </div>
-      <div>
       <div>
         <label>Maximum Marks</label>
         <input type="text" id="inMaxMarks" value="" placeholder="" oninput="updateSheet()">
