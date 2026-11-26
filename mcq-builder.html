@@ -135,7 +135,7 @@
     <span class="plan-pill" id="activePlanBadge">Plan: FREE (Max 20 Qs)</span>
     <a href="index.html" class="btn btn-dark">⬅ Home</a>
     <button class="btn btn-blue" onclick="showAnswerKey()">🔑 View Answer Key</button>
-    <button class="btn btn-green" onclick="window.print()">🖨️ Print / Save PDF</button>
+    <button class="btn btn-green" onclick="printPaper()">🖨️ Print / Save PDF</button>
   </div>
 </div>
 
@@ -368,7 +368,36 @@
     let keyText = questions.map((q, i) => "Q" + (i + 1) + ": (" + q.ans + ")").join("   |   ");
     alert("🔑 PRIVATE ANSWER KEY (For Teacher Checking):\n\n" + keyText);
   }
-
+    function printPaper() {
+    const sheetHTML = document.querySelector('.exam-sheet').outerHTML;
+    const win = window.open('', '_blank', 'width=900,height=700');
+    win.document.write(`
+      <html>
+      <head>
+        <title>Print Exam Paper - JKSSB Studies.in</title>
+        <style>
+          body { font-family: 'Segoe UI', Arial, sans-serif; padding: 20px; color: #000; }
+          .exam-sheet { border: 2px solid #000; padding: 22px; }
+          .sheet-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px; }
+          .org-name { font-size: 22px; font-weight: 900; text-transform: uppercase; margin: 0; }
+          .test-title { font-size: 16px; font-weight: bold; margin: 4px 0 2px; }
+          .session-line { font-size: 13.5px; font-weight: bold; margin: 2px 0; }
+          .meta-bar { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 13px; font-weight: bold; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #333; }
+          .q-item { padding: 10px 0; border-bottom: 1px solid #ccc; page-break-inside: avoid; }
+          .q-title { font-size: 14.5px; margin-bottom: 6px; line-height: 1.5; }
+          .q-img { max-width: 280px; max-height: 180px; display: block; margin: 6px 0 6px 16px; }
+          .opt-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 13.5px; padding-left: 16px; }
+          .opt-sheet-img { max-width: 150px; max-height: 90px; display: block; margin-top: 4px; }
+          .no-print { display: none !important; }
+        </style>
+      </head>
+      <body>${sheetHTML}</body>
+      </html>
+    `);
+    win.document.close();
+    win.focus();
+    setTimeout(() => { win.print(); }, 400);
+  }
   function fmt(cmd) {
     document.getElementById('qEditor').focus();
     document.execCommand(cmd, false, null);
